@@ -1,0 +1,8 @@
+        </CardContent>
+      </Card>
+    </div>
+  </div>
+  ); 
+};
+
+export default Notifications;

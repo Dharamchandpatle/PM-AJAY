@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom local font: Vastory Futurist Modern
+   Place the font files (woff2/woff) under `public/fonts/` as:
+   - public/fonts/VastoryFuturistModern.woff2
+   - public/fonts/VastoryFuturistModern.woff
+   If you have a hosted URL for the font, replace the src() paths accordingly.
+*/
+@font-face {
+  font-family: 'Vastory Futurist Modern';
+  src: url('/fonts/VastoryFuturistModern.woff2') format('woff2'),
+       url('/fonts/VastoryFuturistModern.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 100% 97%;
+    --foreground: 210 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 15%;
+
+    /* Primary: Green #1B7431 */
+    --primary: 130 62% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Light green #7CC76C */
+    --secondary: 110 44% 61%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 110 44% 61% / 0.5;
+    --muted-foreground: 0 0% 20%;
+
+    /* Accent: Bright Yellow #F7B500 */
+    --accent: 45 100% 48%;
+    --accent-foreground: 0 0% 0%;
+
+    /* Success: Light Green #7CC76C */
+    --success: 123 39% 44%;
+    --success-foreground: 0 0% 100%;
+
+    /* Destructive/Error: Red #E53935 */
+    --destructive: 4 79% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 88%;
+    --input: 210 30% 88%;
+    --ring: 207 77% 51%;
+
+    --radius: 1rem;
+
+    /* Glass effect tokens */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.2;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 210 20% 15%;
+    --sidebar-primary: 207 77% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 210 20% 15%;
+    --sidebar-border: 210 30% 88%;
+    --sidebar-ring: 207 77% 51%;
+  }
+
+  .dark {
+    --background: 210 30% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 210 25% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 210 25% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 130 62% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 110 44% 61%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 110 44% 61% / 0.5;
+    --muted-foreground: 0 0% 20%;
+
+    --accent: 45 100% 48%;
+    --accent-foreground: 0 0% 0%;
+
+    --success: 123 39% 44%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 4 79% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 18%;
+    --input: 210 20% 18%;
+    --ring: 207 77% 51%;
+
+    --glass-bg: 210 25% 12% / 0.7;
+    --glass-border: 0 0% 100% / 0.1;
+
+    --sidebar-background: 210 25% 10%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 207 77% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 210 20% 18%;
+    --sidebar-ring: 207 77% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    /* Ensure the base font family maps to Roboto via Tailwind's font-sans */
+    font-family: Roboto, Arial, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  }
+
+  /* Headings should use the heading font (Arial preferred) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Arial, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  }
+
+  /* Utility class for Vastory Futurist Modern headings */
+  .vastory-heading {
+    font-family: 'Vastory Futurist Modern', Arial, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  }
+}
+
+/* Glass effect utilities */
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 rounded-2xl shadow-xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-card/70 backdrop-blur-md border border-white/10 rounded-2xl shadow-2xl;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(90deg, #1B7431 0%, #F7B500 50%, #F27F0C 100%);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(90deg, #1B7431 0%, #F7B500 50%, #F27F0C 100%);
+  }
+}
